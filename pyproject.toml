@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rectalfm"
+version = "0.1.0"
+description = "Training and model loading for the RectalFM MRI foundation model"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+rectalfm-train = "rcfm.training:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["rcfm*"]
+
+[tool.setuptools.package-data]
+rcfm = ["dinov2_config.json"]

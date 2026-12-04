@@ -1,0 +1,4 @@
+torch==2.3.0
+numpy==1.26.3
+transformers==4.44.2
+peft==0.12.0

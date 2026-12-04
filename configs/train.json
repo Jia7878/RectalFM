@@ -1,0 +1,123 @@
+{
+  "seed": 42,
+  "modalities": [
+    "t2_ax",
+    "t2_sag",
+    "t1_ax",
+    "dwi"
+  ],
+  "image_size": 224,
+  "slice_chunk": 128,
+  "workers": 4,
+  "model": {
+    "architecture": "fused_dinov2",
+    "dim": 768,
+    "sequence_dim": 768,
+    "backbone_path": "weights/dinov2-base",
+    "gradient_checkpointing": false,
+    "full_finetune": true,
+    "aggregation_heads": 12,
+    "aggregation_ff": 3072,
+    "aggregation_dropout": 0.1,
+    "aggregation_precision": "float32",
+    "sequence_layers": 2,
+    "fusion_layers": 2,
+    "random_init": false,
+    "aggregation_variant": "cls16_query_v1",
+    "region_grid": 4,
+    "query_count": 16,
+    "query_sequence_batch": 8,
+    "backbone_config": {
+      "architectures": [
+        "Dinov2Model"
+      ],
+      "attention_probs_dropout_prob": 0.0,
+      "drop_path_rate": 0.0,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.0,
+      "hidden_size": 768,
+      "image_size": 518,
+      "initializer_range": 0.02,
+      "layer_norm_eps": 1e-06,
+      "layerscale_value": 1.0,
+      "mlp_ratio": 4,
+      "model_type": "dinov2",
+      "num_attention_heads": 12,
+      "num_channels": 3,
+      "num_hidden_layers": 12,
+      "patch_size": 14,
+      "qkv_bias": true,
+      "torch_dtype": "float32",
+      "transformers_version": "4.31.0.dev0",
+      "use_swiglu_ffn": false
+    }
+  },
+  "text": {
+    "name": "weights/biomedbert",
+    "max_length": 512,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05
+  },
+  "training": {
+    "exam_batch_per_gpu": 32,
+    "weight_decay": 0.05,
+    "checkpoint_steps": 250,
+    "log_steps": 10
+  },
+  "joint": {
+    "epochs": 20,
+    "patience": 3,
+    "clip_weight": 0.2,
+    "dino_weight": 0.1,
+    "prototypes": 8192,
+    "slices_per_modality": 4,
+    "dino_pair_chunk": 128,
+    "student_temperature": 0.1,
+    "teacher_temperature": 0.04,
+    "center_momentum": 0.9,
+    "ema_decay": 0.999,
+    "lr_backbone": 5e-06,
+    "layer_decay": 0.8,
+    "lr_heads": 0.0001,
+    "lr_text": 5e-05
+  },
+  "structure_schema": "report13",
+  "modality_dropout": {
+    "enabled": true,
+    "sampling": "uniform_nonempty_deletions_v1",
+    "required": "t2_ax"
+  },
+  "checkpoint_selection": {
+    "mode": "fused_full_drop_v1",
+    "full_weight": 0.5,
+    "drop_weight": 0.5,
+    "drop_seed": 42,
+    "drop_step": 0,
+    "sampling": "uniform_nonempty_deletions_v1"
+  },
+  "ibot": {
+    "enabled": true,
+    "version": "same_view_patch_v1",
+    "weight": 0.1,
+    "prototypes": 8192,
+    "head_hidden": 2048,
+    "head_bottleneck": 256,
+    "mask_probability": 0.5,
+    "mask_ratio": [
+      0.1,
+      0.5
+    ],
+    "coverage_threshold": 0.99,
+    "student_temperature": 0.1,
+    "teacher_temperature": 0.04,
+    "center_momentum": 0.9,
+    "image_chunk": 32,
+    "token_chunk": 512
+  },
+  "structure_excluded_labels": [
+    "anal_distance_mm"
+  ],
+  "manifest": "data/prepared.jsonl",
+  "work_root": "outputs/rectalfm"
+}
