@@ -1,5 +1,10 @@
 # RectalFM
 
+**[Project website](https://rectalfm.mysticbaron32.chatgpt.site/)** · [arXiv](https://arxiv.org/abs/2612.23765v1) · [Paper PDF](https://arxiv.org/pdf/2612.23765v1) · [BibTeX](https://rectalfm.mysticbaron32.chatgpt.site/rectalfm.bib)
+
+*A multi-sequence MRI foundation model for rectal cancer assessment*  
+Jia Yu, Qiong Ma, Liheng Liu et al. (2026)
+
 Training and model-loading code for a multi-sequence rectal MRI foundation model. RectalFM combines a DINOv2 ViT-B/14 backbone, regional query pooling, and modality fusion to produce a 768-dimensional examination embedding. Axial T2 is required; sagittal T2, axial T1, and DWI are optional.
 
 Pretraining combines report-derived supervision, image–text alignment, DINO self-distillation, and coverage-aware iBOT. Model selection uses a fixed validation objective over full and dropped-modality views.
