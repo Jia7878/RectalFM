@@ -1,6 +1,6 @@
 # RectalFM
 
-**[Project website](https://rectalfm.mysticbaron32.chatgpt.site/)** · [arXiv](https://arxiv.org/abs/2612.23765v1) · [Paper PDF](https://arxiv.org/pdf/2612.23765v1) · [BibTeX](https://rectalfm.mysticbaron32.chatgpt.site/rectalfm.bib)
+**[Project website](http://rectalfm.miccai.cloud/)** · [arXiv](https://arxiv.org/abs/2612.23765v1) · [Paper PDF](https://arxiv.org/pdf/2612.23765v1) · [BibTeX](http://rectalfm.miccai.cloud/#cite)
 
 *A multi-sequence MRI foundation model for rectal cancer assessment*  
 Jia Yu, Qiong Ma, Liheng Liu et al. (2026)
